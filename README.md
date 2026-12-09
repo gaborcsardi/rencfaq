@@ -28,6 +28,8 @@ The R Encoding FAQ
     encodings?](#how-to-convert-text-between-encodings)
   - [How to guess the encoding of
     text?](#how-to-guess-the-encoding-of-text)
+  - [How to fix text that was decoded with the wrong
+    encoding?](#how-to-fix-text-that-was-decoded-with-the-wrong-encoding)
   - [How to check if a string is
     UTF-8?](#how-to-check-if-a-string-is-utf-8)
   - [How to download web pages in the right
@@ -497,6 +499,19 @@ synonym for the native encoding.
 The `stringi::stri_enc_detect()` function tries to detect the encoding
 of a string. This is mostly guessing of course.
 
+## How to fix text that was decoded with the wrong encoding?
+
+Text that was read with the wrong encoding ends up as mojibake,
+e.g. `"cafÃ©"` instead of `"café"`. The best fix is to read the source
+again with the correct encoding. If that is not possible, the ftfy
+package detects likely mojibake and reverses it, and leaves correct text
+alone:
+
+``` r
+ftfy::fix_text(c("cafÃ©", "already fine"))
+#> [1] "café"         "already fine"
+```
+
 ## How to check if a string is UTF-8?
 
 Not all bytes and bytes sequences are valid in UTF-8. There are a few
@@ -659,6 +674,8 @@ TODO
 - [cli package](https://cran.rstudio.com/web/packages/cli/)
 
 - [Unicode package](https://cran.rstudio.com/web/packages/Unicode)
+
+- [ftfy package](https://cran.rstudio.com/web/packages/ftfy)
 
 # Known encoding issues in packages and functions
 
